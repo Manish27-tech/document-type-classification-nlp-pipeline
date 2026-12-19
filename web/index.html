@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Document / Compass</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="grid-overlay"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">DC</span> DOCUMENT <b>/</b> COMPASS</div>
+      <div class="top-meta">
+        <span class="pill">document type classification</span>
+        <span id="model-name" class="muted">loading…</span>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="intro">
+        <p class="eyebrow">word TF-IDF · fields · amounts · dates · identifiers</p>
+        <h1>Read the excerpt.<br /><em>Classify the document.</em></h1>
+        <p class="lede">
+          Paste a business document excerpt. Document / Compass blends legal and
+          commercial vocabulary with field, amount, date and identifier signals,
+          ranks six document types, and shows which words and drafting markers
+          shaped the classification.
+        </p>
+        <div id="metrics" class="metrics"></div>
+        <div class="legend">
+          <span><i class="dot content"></i>document content</span>
+          <span><i class="dot profile"></i>drafting signals</span>
+          <span><i class="dot confidence"></i>confidence band</span>
+        </div>
+      </section>
+
+      <section class="panel compose">
+        <div class="panel-head">
+          <h2>Document excerpt</h2>
+          <span class="status"><i></i> ready</span>
+        </div>
+        <label class="sr-only" for="text">Document excerpt to classify</label>
+        <textarea id="text" maxlength="12000" placeholder="Paste an invoice, receipt, purchase order, contract, statement or report excerpt…"></textarea>
+        <div class="compose-foot">
+          <span id="char-count" class="muted small">0 / 12000</span>
+          <button id="identify" class="primary" disabled>Classify document <span>→</span></button>
+        </div>
+        <div class="examples-head">
+          <span class="muted small">Reference excerpts</span>
+          <span class="muted small">click to load</span>
+        </div>
+        <div id="examples" class="examples"></div>
+        <div id="error" class="error hidden"></div>
+      </section>
+
+      <section id="result-panel" class="panel result hidden" aria-live="polite">
+        <div class="panel-head">
+          <h2>Classification result</h2>
+          <span id="verdict-pill" class="verdict-pill">—</span>
+        </div>
+        <div class="verdict">
+          <div>
+            <span id="document-code" class="document-code">—</span>
+            <span id="verdict-label" class="verdict-label">—</span>
+          </div>
+          <div class="confidence">
+            <span class="muted small">confidence</span>
+            <strong id="confidence-value">—</strong>
+          </div>
+        </div>
+        <p id="verdict-copy" class="verdict-copy"></p>
+
+        <div class="bars">
+          <div class="bars-head"><span>Document ranking</span><span>probability</span></div>
+          <div id="probability-bars"></div>
+        </div>
+
+        <div class="detail-grid">
+          <div>
+            <h3>Word evidence</h3>
+            <div id="tokens" class="tokens"></div>
+          </div>
+          <div>
+            <h3>Document signals</h3>
+            <dl id="diagnostics"></dl>
+            <div id="flags" class="flags"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Document / Compass</span>
+      <span>synthetic classification benchmark · not legal advice</span>
+    </footer>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
