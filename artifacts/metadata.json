@@ -1,0 +1,337 @@
+{
+  "project": "legal-contract-document-nlp-pipeline",
+  "task": "six-document synthetic contract classification",
+  "documents": {
+    "invoice": "Invoice",
+    "receipt": "Receipt",
+    "purchase_order": "Purchase Order",
+    "contract": "Contract",
+    "statement": "Statement",
+    "report": "Report"
+  },
+  "best_model": "logistic_regression",
+  "trained_at": "2026-12-19T13:36:38.324176+00:00",
+  "cv_folds": 3,
+  "random_state": 42,
+  "dataset": {
+    "train_rows": 2400,
+    "test_rows": 600,
+    "document_count": 6,
+    "documents": [
+      {
+        "code": "invoice",
+        "name": "Invoice",
+        "train_rows": 401,
+        "test_rows": 96,
+        "share_train": 0.1671
+      },
+      {
+        "code": "receipt",
+        "name": "Receipt",
+        "train_rows": 404,
+        "test_rows": 100,
+        "share_train": 0.1683
+      },
+      {
+        "code": "purchase_order",
+        "name": "Purchase Order",
+        "train_rows": 397,
+        "test_rows": 103,
+        "share_train": 0.1654
+      },
+      {
+        "code": "contract",
+        "name": "Contract",
+        "train_rows": 398,
+        "test_rows": 102,
+        "share_train": 0.1658
+      },
+      {
+        "code": "statement",
+        "name": "Statement",
+        "train_rows": 403,
+        "test_rows": 102,
+        "share_train": 0.1679
+      },
+      {
+        "code": "report",
+        "name": "Report",
+        "train_rows": 397,
+        "test_rows": 97,
+        "share_train": 0.1654
+      }
+    ],
+    "stat_features": [
+      "word_count",
+      "sentence_count",
+      "field_count",
+      "amount_count",
+      "date_count",
+      "identifier_count"
+    ],
+    "mean_word_count_train": 42.4,
+    "mean_sentence_count_train": 5.2,
+    "field_rate_train": 0.6425,
+    "amount_rate_train": 0.7608,
+    "date_rate_train": 0.7029,
+    "identifier_rate_train": 0.8933
+  },
+  "features": {
+    "text": {
+      "column": "text",
+      "word_tfidf": "1-2 grams, sublinear, max 6000"
+    },
+    "stats": {
+      "features": [
+        "word_count",
+        "sentence_count",
+        "field_count",
+        "amount_count",
+        "date_count",
+        "identifier_count"
+      ],
+      "impute": "median",
+      "scale": "standard"
+    },
+    "feature_count": 7
+  },
+  "cv_scores": {
+    "logistic_regression": {
+      "accuracy": 0.9721,
+      "balanced_accuracy": 0.9721,
+      "macro_f1": 0.9721,
+      "weighted_f1": 0.9721,
+      "roc_auc": 0.9828,
+      "log_loss": 0.197,
+      "macro_f1_std": 0.0031,
+      "fit_seconds": 0.723
+    },
+    "linear_svm": {
+      "accuracy": 0.9721,
+      "balanced_accuracy": 0.9721,
+      "macro_f1": 0.9721,
+      "weighted_f1": 0.9721,
+      "roc_auc": 0.9826,
+      "log_loss": 0.1802,
+      "macro_f1_std": 0.0031,
+      "fit_seconds": 0.835
+    },
+    "sgd_log_loss": {
+      "accuracy": 0.9671,
+      "balanced_accuracy": 0.9671,
+      "macro_f1": 0.9671,
+      "weighted_f1": 0.967,
+      "roc_auc": 0.983,
+      "log_loss": 0.4833,
+      "macro_f1_std": 0.0032,
+      "fit_seconds": 0.596
+    },
+    "multinomial_nb": {
+      "accuracy": 0.9721,
+      "balanced_accuracy": 0.9721,
+      "macro_f1": 0.9721,
+      "weighted_f1": 0.9721,
+      "roc_auc": 0.9844,
+      "log_loss": 0.7364,
+      "macro_f1_std": 0.0031,
+      "fit_seconds": 0.45
+    }
+  },
+  "metrics": {
+    "accuracy": 0.97,
+    "balanced_accuracy": 0.9701,
+    "macro_f1": 0.9699,
+    "weighted_f1": 0.9701,
+    "roc_auc": 0.9785,
+    "log_loss": 0.2105,
+    "confusion_matrix": [
+      [
+        94,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        2,
+        96,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        100,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        2,
+        0,
+        98,
+        0,
+        2
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        99,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        95
+      ]
+    ],
+    "labels": [
+      "invoice",
+      "receipt",
+      "purchase_order",
+      "contract",
+      "statement",
+      "report"
+    ],
+    "per_class": [
+      {
+        "code": "invoice",
+        "name": "Invoice",
+        "precision": 0.94,
+        "recall": 0.9792,
+        "f1": 0.9592,
+        "support": 96
+      },
+      {
+        "code": "receipt",
+        "name": "Receipt",
+        "precision": 0.96,
+        "recall": 0.96,
+        "f1": 0.96,
+        "support": 100
+      },
+      {
+        "code": "purchase_order",
+        "name": "Purchase Order",
+        "precision": 1.0,
+        "recall": 0.9709,
+        "f1": 0.9852,
+        "support": 103
+      },
+      {
+        "code": "contract",
+        "name": "Contract",
+        "precision": 0.98,
+        "recall": 0.9608,
+        "f1": 0.9703,
+        "support": 102
+      },
+      {
+        "code": "statement",
+        "name": "Statement",
+        "precision": 0.99,
+        "recall": 0.9706,
+        "f1": 0.9802,
+        "support": 102
+      },
+      {
+        "code": "report",
+        "name": "Report",
+        "precision": 0.95,
+        "recall": 0.9794,
+        "f1": 0.9645,
+        "support": 97
+      }
+    ],
+    "top_confusions": [
+      {
+        "observed": "statement",
+        "predicted": "invoice",
+        "count": 3
+      },
+      {
+        "observed": "receipt",
+        "predicted": "invoice",
+        "count": 2
+      },
+      {
+        "observed": "purchase_order",
+        "predicted": "report",
+        "count": 2
+      },
+      {
+        "observed": "contract",
+        "predicted": "receipt",
+        "count": 2
+      },
+      {
+        "observed": "contract",
+        "predicted": "report",
+        "count": 2
+      }
+    ]
+  },
+  "group_importance": [
+    {
+      "group": "content",
+      "importance": 0.7933,
+      "share": 0.9887
+    },
+    {
+      "group": "financial",
+      "importance": 0.0091,
+      "share": 0.0113
+    },
+    {
+      "group": "structure",
+      "importance": 0.0,
+      "share": 0.0
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "text",
+      "group": "content",
+      "importance": 0.7933
+    },
+    {
+      "feature": "amount_count",
+      "group": "financial",
+      "importance": 0.0091
+    },
+    {
+      "feature": "word_count",
+      "group": "structure",
+      "importance": 0.0
+    },
+    {
+      "feature": "sentence_count",
+      "group": "structure",
+      "importance": 0.0
+    },
+    {
+      "feature": "field_count",
+      "group": "financial",
+      "importance": 0.0
+    },
+    {
+      "feature": "date_count",
+      "group": "financial",
+      "importance": 0.0
+    },
+    {
+      "feature": "identifier_count",
+      "group": "structure",
+      "importance": 0.0
+    }
+  ]
+}
