@@ -1,0 +1,17 @@
+[
+  {
+    "group": "content",
+    "importance": 0.7933,
+    "share": 0.9887
+  },
+  {
+    "group": "financial",
+    "importance": 0.0091,
+    "share": 0.0113
+  },
+  {
+    "group": "structure",
+    "importance": 0.0,
+    "share": 0.0
+  }
+]

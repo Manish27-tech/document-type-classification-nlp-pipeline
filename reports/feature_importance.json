@@ -1,0 +1,37 @@
+[
+  {
+    "feature": "text",
+    "group": "content",
+    "importance": 0.7933
+  },
+  {
+    "feature": "amount_count",
+    "group": "financial",
+    "importance": 0.0091
+  },
+  {
+    "feature": "word_count",
+    "group": "structure",
+    "importance": 0.0
+  },
+  {
+    "feature": "sentence_count",
+    "group": "structure",
+    "importance": 0.0
+  },
+  {
+    "feature": "field_count",
+    "group": "financial",
+    "importance": 0.0
+  },
+  {
+    "feature": "date_count",
+    "group": "financial",
+    "importance": 0.0
+  },
+  {
+    "feature": "identifier_count",
+    "group": "structure",
+    "importance": 0.0
+  }
+]

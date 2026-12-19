@@ -1,0 +1,8 @@
+feature,group,importance
+text,content,0.7933
+amount_count,financial,0.0091
+word_count,structure,0.0
+sentence_count,structure,0.0
+field_count,financial,0.0
+date_count,financial,0.0
+identifier_count,structure,0.0
